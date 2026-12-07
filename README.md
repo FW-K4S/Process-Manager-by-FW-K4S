@@ -1,6 +1,6 @@
 # ProcessManager by FW-K4S
 
-ProcessManager by FW-K4S is a Windows Forms utility for managing selected Windows processes. It lets you select running processes, monitor their state, block or unblock an executable by renaming it, open its containing directory, and create Windows Firewall rules for related executables.
+ProcessManager by FW-K4S is a Windows utility for managing selected Windows processes. It lets you select running processes, monitor their state, block or unblock an executable by renaming it, open its containing directory, and create Windows Firewall rules for related executables.
 
 ## Requirements
 
@@ -13,12 +13,18 @@ ProcessManager by FW-K4S is a Windows Forms utility for managing selected Window
 
 The main screen contains up to ten process slots. At least three rows remain visible so additional processes can be selected easily.
 
+![ProcessManager main screen before a process is selected](../../images/main_select_screen.png)
+
 ### Select a process
 
 1. Click **Select process** in an empty row.
 2. Choose an active process from the process selector.
 3. The application stores the executable path and its containing directory.
 4. The selected process name appears in the row.
+
+![Process selector showing a selected process](../../images/selected_process.png)
+
+![Main screen with one process selected](../../images/main_screen_select.png)
 
 The stored data is kept in:
 
@@ -41,9 +47,13 @@ The status indicator shows:
 
 The executable may need to be closed before it can be renamed. Protected locations may also require administrator permission.
 
+![A process that has been blocked but is still running](../../images/process_blocked.png)
+
+![A process that has been completely blocked and is no longer running](../../images/process_blocked_full.png)
+
 ### Open the process directory
 
-Click **Directory >** to open the saved directory containing the selected executable in File Explorer. This uses the saved directory rather than the current executable filename, so it continues to work after blocking.
+Click **Directory** to open the saved directory containing the selected executable in File Explorer. This uses the saved directory rather than the current executable filename, so it continues to work after blocking.
 
 ### Refresh status
 
@@ -52,6 +62,8 @@ Click **Refresh status** to rescan the selected processes and update their indic
 ## Advanced network options
 
 Click **Advanced network options** beside the refresh button to open the network controls.
+
+![Advanced network options before a process has been selected](../../images/select_network_block.png)
 
 Each selected process is shown with its own **Block all network access** button. Clicking that button:
 
@@ -63,6 +75,10 @@ Each selected process is shown with its own **Block all network access** button.
 
 Network rules are placed in the `PGM_NETWORKBLOCK` firewall group.
 
+![Advanced network options with processes selected](../../images/advanced_network_block.png)
+
+![Confirmation that a process was successfully blocked](../../images/advanced_network_block_blocked.png)
+
 ### Remove network blocks
 
 The red **Remove All Network blocks by ProcessManager** button removes firewall rules created by this application.
@@ -73,6 +89,10 @@ The removal process:
 2. Lists the matching firewall rules.
 3. Requests confirmation again.
 4. Removes the rules after confirmation.
+
+![Processes and services found for network-block removal](../../images/block_removal.png)
+
+![Firewall rules created for blocked processes](../../images/firewall_rules.png)
 
 ## PowerShell scripts
 
