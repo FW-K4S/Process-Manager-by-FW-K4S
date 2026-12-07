@@ -43,7 +43,7 @@ The executable may need to be closed before it can be renamed. Protected locatio
 
 ### Open the process directory
 
-Click **↗ Directory** to open the saved directory containing the selected executable in File Explorer. This uses the saved directory rather than the current executable filename, so it continues to work after blocking.
+Click **Directory >** to open the saved directory containing the selected executable in File Explorer. This uses the saved directory rather than the current executable filename, so it continues to work after blocking.
 
 ### Refresh status
 
