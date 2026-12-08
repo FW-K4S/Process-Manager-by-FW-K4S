@@ -1,6 +1,6 @@
 # ProcessManager by FW-K4S
 
-ProcessManager by FW-K4S is a Windows utility for managing selected Windows processes. It lets you select running processes, monitor their state, block or unblock an executable by renaming it, open its containing directory, and create Windows Firewall rules for related executables.
+ProcessManager by FW-K4S is a (portable) Windows utility for managing selected Windows processes. It lets you select running processes, monitor their state, block or unblock an executable by renaming it, open its containing directory, and block all in- and outgoing traffic for related executables/ programs.
 
 ## Requirements
 
@@ -17,27 +17,19 @@ The main screen contains up to ten process slots. At least three rows remain vis
 
 ### Select a process
 
-1. Click **Select process** in an empty row.
+1. Click **Select process**.
 2. Choose an active process from the process selector.
-3. The application stores the executable path and its containing directory.
+3. The application stores the executable path and its containing directory, and is portable because of this.
 4. The selected process name appears in the row.
 
 ![Process selector showing a selected process](/images/selected_process.png "Selected Process")
 
 ![Main screen with one process selected](/images/main_screen_select.png "Main Screen With Selected Process")
 
-The stored data is kept in:
-
-```text
-resources/appdata/path.json
-```
-
-Each saved entry contains a `processPath` and a stable `directoryPath`. The directory path remains valid even when the executable is renamed with the `_OFF` suffix.
-
 ### Block or unblock a process
 
-- **Block** renames the selected executable from `Process.exe` to `Process_OFF.exe`.
-- **Unblock process** restores the original executable name.
+- **Block** prevents the process from running automatically or manually (sometimes a restart is needed).
+- **Unblock process** restores the process and lets it run again.
 
 The status indicator shows:
 
@@ -45,7 +37,7 @@ The status indicator shows:
 - Orange: the executable is blocked but still running.
 - Red: the executable is blocked and not running, or no process is selected.
 
-The executable may need to be closed before it can be renamed. Protected locations may also require administrator permission.
+The process may have to be stopped before the tool can be ran. Protected files and locations might require administrator priveleges (run the tool as `administrator` for this).
 
 ![A process that has been blocked but is still running](/images/process_blocked.png "Blocked Process Still Running")
 
@@ -68,10 +60,10 @@ Click **Advanced network options** beside the refresh button to open the network
 Each selected process is shown with its own **Block all network access** button. Clicking that button:
 
 1. Shows an initial confirmation.
-2. Scans the selected process directory and its subdirectories for `.exe` files.
+2. Scans the selected process directory and all subdirectories for `.exe` files.
 3. Shows a preview containing every executable that will be affected.
 4. Requests a second confirmation.
-5. Creates inbound and outbound Windows Firewall block rules for the listed executables.
+5. Blocks all incoming and outgoing traffic for matching files and programs. 
 
 Network rules are placed in the `PGM_NETWORKBLOCK` firewall group.
 
@@ -79,33 +71,43 @@ Network rules are placed in the `PGM_NETWORKBLOCK` firewall group.
 
 ![Confirmation that a process was successfully blocked](/images/advanced_network_block_blocked.png "Network Block Confirmation")
 
+![Firewall rules created for blocked processes](/images/firewall_rules.png "Firewall Rules")
+
 ### Remove network blocks
 
 The red **Remove All Network blocks by ProcessManager** button removes firewall rules created by this application.
+#### Use this feature to unblock all processes blocked by ProcessManager.
 
 The removal process:
 
 1. Requests an initial confirmation.
-2. Lists the matching firewall rules.
+2. Lists the matching firewall rules created.
 3. Requests confirmation again.
-4. Removes the rules after confirmation.
+4. Will delete all rules created by ProcessManager
 
 ![Processes and services found for network-block removal](/images/block_removal.png "Network Block Removal Preview")
 
-![Firewall rules created for blocked processes](/images/firewall_rules.png "Firewall Rules")
 
-## PowerShell scripts
+
+
+## Resource files
+
+The stored data is kept in:
+
+```text
+resources/appdata/path.json
+```
+
+Each saved entry contains a `processPath` and a stable `directoryPath`. The directory path remains valid even when the executable is renamed with the `_OFF` suffix.
+
 
 The firewall operations use these scripts:
-
 ```text
 resources/appdata/NetworkBlocker.ps1
 resources/appdata/RemoveBlock.ps1
 ```
 
 They require administrator privileges. The application launches them through an elevated PowerShell process and captures their output for display.
-
-## Resource files
 
 Signal images are loaded from:
 
@@ -123,17 +125,6 @@ resources/signals/icon.ico
 
 These files are configured to copy to build and publish output when present.
 
-## Building and publishing
-
-Open the solution in Visual Studio and build the project normally. The project targets `net10.0-windows` and uses Windows Forms.
-
-For a command-line Release publish:
-
-```powershell
-dotnet publish ".\ProcessManager\ProcessManager.csproj" -c Release
-```
-
-Keep the `resources` folder beside the published application. It contains the saved process data, PowerShell scripts, signal images, and application icon.
 
 ## Safety notes
 
