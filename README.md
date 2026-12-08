@@ -5,7 +5,7 @@ ProcessManager by FW-K4S is a (portable) Windows utility for managing selected W
 ## Requirements
 
 - Windows
-- .NET 10 Desktop Runtime for published builds
+- .NET 10 Desktop Runtime (only when encountering errors, should run portable on x64 systems)
 - Administrator permission for executable renaming in protected folders and firewall operations
 - PowerShell available on the system
 
