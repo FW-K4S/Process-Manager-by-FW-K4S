@@ -2,8 +2,8 @@
 
 ProcessManager by FW-K4S is a (portable) Windows utility for managing selected Windows processes. It lets you select running processes, monitor their state, block or unblock an executable by renaming it, open its containing directory, and block all in- and outgoing traffic for related executables/ programs.
 
-# Installation options:
-* Normal users: Run PCMSetup.1.8.exe to install Process Manager using the standard installation process, and have easy integration with Windows.
+# Installation options
+* **Normal users**: Run PCMSetup.1.8.exe to install Process Manager using the standard installation process, and have easy integration with Windows.
 * Advanced users: If preferred, use the portable version, this does not require installation.
 
 ## Requirements
