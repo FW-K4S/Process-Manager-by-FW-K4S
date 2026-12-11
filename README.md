@@ -37,7 +37,7 @@ The main screen contains up to ten process slots. At least three rows remain vis
 
 The status indicator shows:
 
-- Green: the executable is enabled and running.
+- Green: the executable is enabled.
 - Orange: the executable is blocked but still running.
 - Red: the executable is blocked and not running, or no process is selected.
 
