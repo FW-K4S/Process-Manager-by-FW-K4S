@@ -59,8 +59,6 @@ Click **Refresh status** to rescan the selected processes and update their indic
 
 Click **Advanced network options** beside the refresh button to open the network controls.
 
-![Advanced network options before a process has been selected](/images/select_network_block.png "Select A Process For Network Blocking")
-
 Each selected process is shown with its own **Block all network access** button. Clicking that button:
 
 1. Shows an initial confirmation.
@@ -81,6 +79,8 @@ Network rules are placed in the `PGM_NETWORKBLOCK` firewall group.
 
 The red **Remove All Network blocks by ProcessManager** button removes firewall rules created by this application.
 #### Use this feature to unblock all processes blocked by ProcessManager.
+
+![Advanced network options before a process has been selected](/images/select_network_block.png "Select A Process For Network Blocking")
 
 The removal process:
 
